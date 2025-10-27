@@ -691,11 +691,8 @@ class Face(Entity):
 
     @property
     def loops(self):
-        loops = []
-        for ptr in self.loop_pointers:
-            loops.append(self.iges.from_pointer(ptr))
-
-        return loops
+        """Return list of Loop entities referenced by this face"""
+        return [self.iges.from_pointer(ptr) for ptr in self.loop_pointers]
 
     def __repr__(self):
         info = 'IGES Type 510: Face\n'
