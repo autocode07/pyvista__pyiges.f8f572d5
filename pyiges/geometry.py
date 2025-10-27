@@ -640,12 +640,10 @@ class CircularArc(Entity):
         """
         start = [self.x1, self.y1, 0]
         end = [self.x2, self.y2, 0]
-        center = [self.x, self.y, 0]
         arc = pv.CircularArc(center=center,
                              pointa=start,
                              pointb=end,
                              resolution=resolution)
-        arc.points += [0, 0, self.z]
         if self.transform is not None:
             arc.transform(self.transform._to_vtk())
 
