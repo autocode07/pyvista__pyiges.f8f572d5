@@ -238,15 +238,15 @@ class Iges():
             else:
                 raise RuntimeError('Invalid Global section format')
         elif line[0:2] == '1H':
+            raise RuntimeError('Invalid Global section format')
+        else:
             a = line[2]
             if line[4:6] == '1H':
                 b = line[6]
             elif line[3] == a:
-                b = ';'
-            else:
                 raise RuntimeError('Invalid Global section format')
-        else:
-            raise RuntimeError('Invalid Global section format')
+            else:
+                b = ';'
         return a, b
 
     def _read(self, filename):
