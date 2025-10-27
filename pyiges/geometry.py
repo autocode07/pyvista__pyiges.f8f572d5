@@ -279,9 +279,6 @@ class RationalBSplineCurve(Entity):
 
         # Control points
         self.control_points = []
-        for i in range(9 + self.A + self.K, 9 + self.A + 4*self.K + 1, 3):
-            point = (parse_float(parameters[i]), parse_float(parameters[i+1]), parse_float(parameters[i+2]))
-            self.control_points.append(point)
 
         # Parameter values
         self.V0 = parse_float(parameters[12 + self.A + 4 * self.K])
