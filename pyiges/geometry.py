@@ -80,7 +80,7 @@ class Line(Entity):
     @property
     def coordinates(self):
         """Starting and ending point of the line as a ``numpy`` array"""
-        return np.array([[self._x1, self._y1, self._z1],
+        return np.array([[self._x1, self._y1, self._z1], 
                          [self._x2, self._y2, self._z2]])
 
     def __repr__(self):
