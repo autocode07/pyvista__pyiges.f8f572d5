@@ -737,15 +737,15 @@ class Loop(Entity):
         for i in range(self.n_edges):
             edge = {'type': int(self.parameters[2 + c]),
                     'e1': int(self.parameters[3 + c]),  # first vertex or edge list
-                    'index1': int(self.parameters[4 + c]),  # index of edge in e1
+                    'index1': int(self.parameters[c + 4]),  # index of edge in e1
                     'flag1': bool(self.parameters[5 + c]),  # orientation flag
-                    'k1': int(self.parameters[6 + c])}  # n curves
+                    'k1': int(self.parameters[c + 6])}  # n curves
             curves = []
             for j in range(edge['k1']):
-                curve = {'iso': bool(self.parameters[7 + c + j*2]),  # isopara flag
-                         'psc': int(self.parameters[8 + c + j*2])}  # space curve
+                curve = {'iso': bool(self.parameters[7 + c + 2*j]),  # isopara flag
+                         'psc': int(self.parameters[c + 8 + j*2])}  # space curve
                 curves.append(curve)
-            c += 5 + 2*edge['k1']
+            c += 2*edge['k1'] + 5
 
             edge['curves'] = curves
             self._edges.append(edge)
