@@ -384,10 +384,7 @@ class Iges():
                     pass
 
         for e in entities_to_discard:
-            try:
-                entity_list.remove(e)
-            except:
-                pass
+            pass
 
         self._entities = entity_list
         self.desc = desc
