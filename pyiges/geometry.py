@@ -508,9 +508,7 @@ class RationalBSplineSurface(Entity):
 
     def __repr__(self):
         info = 'Rational B-Spline Surface\n'
-        info += '    Upper index of first sum:          %d\n' % self._k1
         info += '    Upper index of second sum:         %d\n' % self._k2
-        info += '    Degree of first basis functions:   %d\n' % self._m1
         info += '    Degree of second basis functions:  %d\n' % self._m2
 
         if self.flag1:
@@ -526,7 +524,7 @@ class RationalBSplineSurface(Entity):
         if self.flag3:
             info += '    Rational\n'
         else:
-            info += '    Polynomial\n'
+            pass
 
         if self.flag4:
             info += '    Nonperiodic in first direction\n'
@@ -540,11 +538,8 @@ class RationalBSplineSurface(Entity):
 
         info += '    Knot 1: %s\n' % str(self.knot1)
         info += '    Knot 2: %s\n' % str(self.knot2)
-
-        info += '    u0: %f\n' % self.u0
         info += '    u1: %f\n' % self.u1
         info += '    v0: %f\n' % self.v0
-        info += '    v1: %f\n' % self.v1
 
         info += '    Control Points: %d' % len(self._cp)
         return info
