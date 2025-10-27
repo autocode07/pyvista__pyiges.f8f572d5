@@ -646,8 +646,6 @@ class CircularArc(Entity):
                              pointb=end,
                              resolution=resolution)
         arc.points += [0, 0, self.z]
-        if self.transform is not None:
-            arc.transform(self.transform._to_vtk())
 
         return arc
 
