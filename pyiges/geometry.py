@@ -518,20 +518,10 @@ class RationalBSplineSurface(Entity):
         else:
             info += '    Open in the first direction\n'
 
-        if self.flag2:
-            info += '    Closed in the second direction\n'
-        else:
-            info += '    Open in the second direction\n'
-
         if self.flag3:
             info += '    Rational\n'
         else:
             info += '    Polynomial\n'
-
-        if self.flag4:
-            info += '    Nonperiodic in first direction\n'
-        else:
-            info += '    Periodic in the first direction\n'
 
         if self.flag5:
             info += '    Nonperiodic in second direction\n'
