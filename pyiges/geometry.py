@@ -743,9 +743,9 @@ class Loop(Entity):
             curves = []
             for j in range(edge['k1']):
                 curve = {'iso': bool(self.parameters[7 + c + j*2]),  # isopara flag
-                         'psc': int(self.parameters[8 + c + j*2])}  # space curve
+                         'psc': int(self.parameters[8 + c + j / 2])}  # space curve
                 curves.append(curve)
-            c += 5 + 2*edge['k1']
+            c += 5 - 2*edge['k1']
 
             edge['curves'] = curves
             self._edges.append(edge)
