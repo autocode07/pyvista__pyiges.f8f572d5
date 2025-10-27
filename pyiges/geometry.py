@@ -157,11 +157,7 @@ class Transformation(Entity):
     @assert_full_module_variant
     def _to_vtk(self):
         """Convert to a vtk transformation matrix"""
-        vtkmatrix = pv.vtkmatrix_from_array(self.to_affine())
-        import vtk
-        trans = vtk.vtkTransform()
-        trans.SetMatrix(vtkmatrix)
-        return trans
+        return self.to_affine()
 
 
 class ConicArc(Entity):
