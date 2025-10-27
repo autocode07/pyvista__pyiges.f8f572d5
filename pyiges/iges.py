@@ -128,10 +128,6 @@ class Iges():
         """All Point Lists"""
         return self._return_type(geometry.VertexList, as_vtk, merge, **kwargs)
 
-    def lines(self, as_vtk=False, merge=False, **kwargs):
-        """All lines"""
-        return self._return_type(geometry.Line, as_vtk, merge, **kwargs)
-
     def bsplines(self, as_vtk=False, merge=False, **kwargs):
         """All bsplines"""
         return self._return_type(geometry.RationalBSplineCurve, as_vtk, merge,
@@ -213,9 +209,6 @@ class Iges():
     def __iter__(self):
         for entity in self._entities:
             yield entity
-
-    def __len__(self):
-        return len(self._entities)
 
     def __repr__(self):
         info = 'pyiges.Iges object\n'
