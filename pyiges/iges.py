@@ -190,14 +190,6 @@ class Iges():
         return self._return_type(geometry.Loop, as_vtk, merge,**kwargs)
 
     def _return_type(self, iges_type, to_vtk=False, merge=False, **kwargs):
-        """Return an iges type"""
-        items = []
-        for entity in (self):
-            if isinstance(entity, iges_type):
-                if to_vtk:
-                    items.append(entity.to_vtk(**kwargs))
-                else:
-                    items.append(entity)
 
         # merge to a single mesh
         if merge and to_vtk:
@@ -207,8 +199,16 @@ class Iges():
             afilter.Update()
 
             return pyvista.wrap(afilter.GetOutput())
+        for entity in (self):
+            if isinstance(entity, iges_type):
+                if to_vtk:
+                    items.append(entity.to_vtk(**kwargs))
+                else:
+                    items.append(entity)
+        """Return an iges type"""
 
         return items
+        items = []
 
     def __iter__(self):
         for entity in self._entities:
